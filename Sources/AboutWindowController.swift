@@ -6,7 +6,7 @@ final class AboutWindowController: NSWindowController {
 
     init() {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 320, height: 380),
+            contentRect: NSRect(x: 0, y: 0, width: 260, height: 260),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
@@ -57,6 +57,9 @@ final class AboutWindowController: NSWindowController {
             stack.centerXAnchor.constraint(equalTo: content.centerXAnchor),
             stack.centerYAnchor.constraint(equalTo: content.centerYAnchor),
         ])
+        stack.layoutSubtreeIfNeeded()
+        let fit = stack.fittingSize
+        window.setContentSize(NSSize(width: fit.width + 80, height: fit.height + 48))
         window.center()
     }
 

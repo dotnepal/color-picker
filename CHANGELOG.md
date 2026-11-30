@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 - 2026-11-30
+
+### Added
+- **Appearance** setting in Settings…: System, Light or Dark. Default is System; the choice is remembered. Applies to Settings, About and the menu; the menu bar icon is unchanged.
+
+### Changed
+- About and Settings windows are sized to their content; Settings uses an aligned layout.
+
 ## 1.2.0 - 2026-11-30
 
 ### Added
