@@ -7,6 +7,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let hotKeys = HotKeyManager()
     var shortcut: Shortcut? = Shortcut.load()
     var settings: SettingsWindowController?
+    var about: AboutWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -56,6 +57,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ","))
+        menu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem(title: "About Color Picker", action: #selector(showAbout), keyEquivalent: ""))
+        menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -82,6 +86,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             settings = controller
         }
         settings?.show(current: shortcut)
+    }
+
+    @objc func showAbout() {
+        if about == nil { about = AboutWindowController() }
+        about?.show()
     }
 
     func applyShortcut(_ new: Shortcut?) -> Bool {
