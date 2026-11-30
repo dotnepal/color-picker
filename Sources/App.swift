@@ -6,6 +6,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let maxHistory = 10
     let hotKeys = HotKeyManager()
     var shortcut: Shortcut? = Shortcut.load()
+    var settings: SettingsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -54,6 +55,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         menu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ","))
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -71,6 +73,22 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(hex, forType: .string)
         }
+    }
+
+    @objc func openSettings() {
+        if settings == nil {
+            let controller = SettingsWindowController(current: shortcut)
+            controller.apply = { [weak self] in self?.applyShortcut($0) ?? false }
+            settings = controller
+        }
+        settings?.show(current: shortcut)
+    }
+
+    func applyShortcut(_ new: Shortcut?) -> Bool {
+        guard hotKeys.register(new) else { return false }
+        shortcut = new
+        Shortcut.save(new)
+        return true
     }
 
     @objc func copyColor(_ sender: NSMenuItem) {
