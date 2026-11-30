@@ -1,18 +1,10 @@
-# ColorPicker
+<p align="center">
+    <img src="assets/logo-hue-drop-wordmark.svg" alt="Minimal Color-Picker for macos" width="420px" />
+</p>
 
 A minimal macOS menu bar color picker. Pick colors from any screen, keep a history of the last 10 colors, copy HEX values with one click.
 
-![macOS](https://img.shields.io/badge/macOS-13.0+-blue)
-![Swift](https://img.shields.io/badge/Swift-5.9-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
-
-## Screenshots
-
-<p align="center">
-  <img src="assets/screenshots/dialog-about.png" alt="About window" width="432"><br/>
-  <img src="assets/screenshots/menubar.png" alt="Menu bar dropdown" width="226">
-  <img src="assets/screenshots/dialog-shortcuts.png" alt="Settings window with shortcut recorder" width="536">
-</p>
+![macOS](https://img.shields.io/badge/macOS-13.0+-blue) ![Swift](https://img.shields.io/badge/Swift-5.9-orange) ![License](https://img.shields.io/badge/License-MIT-green)
 
 ## Features
 
@@ -39,6 +31,8 @@ swift build -c release
 mkdir -p ColorPicker.app/Contents/MacOS
 cp .build/release/ColorPicker ColorPicker.app/Contents/MacOS/
 cp Info.plist ColorPicker.app/Contents/
+mkdir -p ColorPicker.app/Contents/Resources
+cp assets/AppIcon.icns assets/logo-hue-drop.svg ColorPicker.app/Contents/Resources/
 cp -r ColorPicker.app /Applications/
 ```
 
@@ -54,6 +48,20 @@ open /Applications/ColorPicker.app
 2. Select **Pick Color** to sample any color on screen
 3. The HEX value is automatically copied to your clipboard
 4. Previous colors appear in the menu - click to copy again
+
+## Screenshots
+
+<p align="center">
+   <h2>Eyedropper Preview</h2>
+  <img src="assets/screenshots/eyedropper-preview.png" alt="Colorpicker Eyedropper preview" width="720" />
+
+  <h2>Menubar dropdown</h2>
+  <img src="assets/screenshots/menubar.png" alt="Menu bar dropdown" width="257" /> 
+
+  <h2>Settings Window</h2>
+  <img src="assets/screenshots/dialog-settings.png" alt="Settings window" width="544" />
+</p>
+
 
 ### Change the shortcut
 
