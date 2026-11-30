@@ -4,9 +4,11 @@
 
 ### Added
 - **Appearance** setting in Settings…: System, Light or Dark. Default is System; the choice is remembered. Applies to Settings, About and the menu; the menu bar icon is unchanged.
+- App icon (Hue Drop) for the app bundle.
 
 ### Changed
 - About and Settings windows are sized to their content; Settings uses an aligned layout.
+- README gains screenshots and an Origin section crediting the upstream repository.
 
 ## 1.2.0 - 2026-11-30
 
