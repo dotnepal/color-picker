@@ -6,6 +6,14 @@ A minimal macOS menu bar color picker. Pick colors from any screen, keep a histo
 ![Swift](https://img.shields.io/badge/Swift-5.9-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/dialog-about.png" alt="About window" width="432"><br/>
+  <img src="assets/screenshots/menubar.png" alt="Menu bar dropdown" width="226">
+  <img src="assets/screenshots/dialog-shortcuts.png" alt="Settings window with shortcut recorder" width="536">
+</p>
+
 ## Features
 
 - Lives in your menu bar
