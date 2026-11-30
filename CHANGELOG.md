@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.1.0 - 2026-11-30
+
+### Added
+- Global shortcut for Pick Color (default ⌃⌥⌘P), works from any app.
+- **Settings…** menu item with a window to record, clear or reset the shortcut.
+
+### Changed
+- The hardcoded ⌘P menu shortcut is replaced by the configurable shortcut.
+- `Sources/main.swift` renamed to `Sources/App.swift` (needed for `@main` in a multi-file module).
+
+## 1.0.0
+
+- Initial release: menu bar color picker with a history of the last 10 colors.

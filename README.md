@@ -13,7 +13,8 @@ A minimal macOS menu bar color picker. Pick colors from any screen, keep a histo
 - Automatically copies HEX value to clipboard
 - Keeps history of last 10 picked colors
 - Click any color in history to copy it again
-- Lightweight (~100 lines of Swift)
+- Global shortcut (default ⌃⌥⌘P) to pick a color from any app, configurable in **Settings…**
+- Lightweight, no dependencies
 
 ## Installation
 
@@ -43,6 +44,12 @@ open /Applications/ColorPicker.app
 2. Select **Pick Color** to sample any color on screen
 3. The HEX value is automatically copied to your clipboard
 4. Previous colors appear in the menu - click to copy again
+
+### Change the shortcut
+
+1. Choose **Settings…** (⌘,) from the menu
+2. Click the shortcut button and press the new combination (must include ⌘, ⌃ or ⌥)
+3. Press Delete to disable the shortcut, Esc to cancel, or **Reset to Default** for ⌃⌥⌘P
 
 ## Requirements
 
