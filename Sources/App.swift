@@ -6,11 +6,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let maxHistory = 10
     let hotKeys = HotKeyManager()
     var shortcut: Shortcut? = Shortcut.load()
+    var appearance = AppearancePreference.load()
     var settings: SettingsWindowController?
     var about: AboutWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+        NSApp.appearance = appearance.nsAppearance
 
         hotKeys.onTrigger = { [weak self] in self?.pickColor() }
         if !hotKeys.register(shortcut) {
@@ -27,6 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
+        menu.appearance = appearance.nsAppearance
 
         let pickItem = NSMenuItem(title: "Pick Color", action: #selector(pickColor), keyEquivalent: "")
         if let shortcut = shortcut {
@@ -83,14 +86,21 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if settings == nil {
             let controller = SettingsWindowController(current: shortcut)
             controller.apply = { [weak self] in self?.applyShortcut($0) ?? false }
+            controller.onAppearanceChange = { [weak self] in self?.applyAppearance($0) }
             settings = controller
         }
-        settings?.show(current: shortcut)
+        settings?.show(current: shortcut, appearance: appearance)
     }
 
     @objc func showAbout() {
         if about == nil { about = AboutWindowController() }
         about?.show()
+    }
+
+    func applyAppearance(_ new: AppearancePreference) {
+        appearance = new
+        new.save()
+        NSApp.appearance = new.nsAppearance
     }
 
     func applyShortcut(_ new: Shortcut?) -> Bool {
