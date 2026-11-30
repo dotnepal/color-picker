@@ -77,6 +77,10 @@ open /Applications/ColorPicker.app
 
 Pull requests are welcome. For major changes, please open an issue first.
 
+## Origin
+
+This project is based on [HugoluizMTB/ColorPicker](https://github.com/HugoluizMTB/ColorPicker), the main source repository.
+
 ## License
 
 [MIT](LICENSE)
