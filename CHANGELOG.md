@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 - 2026-11-30
+
+### Added
+- **About Color Picker** window with logo, version, build, GitHub and feedback buttons, and license (MIT).
+
 ## 1.1.0 - 2026-11-30
 
 ### Added

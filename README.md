@@ -14,6 +14,7 @@ A minimal macOS menu bar color picker. Pick colors from any screen, keep a histo
 - Keeps history of last 10 picked colors
 - Click any color in history to copy it again
 - Global shortcut (default ⌃⌥⌘P) to pick a color from any app, configurable in **Settings…**
+- About window with version, GitHub and feedback links
 - Lightweight, no dependencies
 
 ## Installation
