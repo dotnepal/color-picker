@@ -4,9 +4,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var statusItem: NSStatusItem!
     var colorHistory: [String] = []
     let maxHistory = 10
+    let hotKeys = HotKeyManager()
+    var shortcut: Shortcut? = Shortcut.load()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
+
+        hotKeys.onTrigger = { [weak self] in self?.pickColor() }
+        if !hotKeys.register(shortcut) {
+            NSLog("ColorPicker: could not register shortcut %@", shortcut?.displayString ?? "")
+        }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = NSImage(systemSymbolName: "eyedropper", accessibilityDescription: "Color Picker")
@@ -19,7 +26,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
 
-        menu.addItem(NSMenuItem(title: "Pick Color", action: #selector(pickColor), keyEquivalent: "p"))
+        let pickItem = NSMenuItem(title: "Pick Color", action: #selector(pickColor), keyEquivalent: "")
+        if let shortcut = shortcut {
+            if shortcut.label.count == 1, shortcut.label.unicodeScalars.allSatisfy({ $0.isASCII }) {
+                pickItem.keyEquivalent = shortcut.label.lowercased()
+                pickItem.keyEquivalentModifierMask = shortcut.modifierFlags
+            } else {
+                pickItem.title = "Pick Color  (\(shortcut.displayString))"
+            }
+        }
+        menu.addItem(pickItem)
         menu.addItem(NSMenuItem.separator())
 
         if colorHistory.isEmpty {
